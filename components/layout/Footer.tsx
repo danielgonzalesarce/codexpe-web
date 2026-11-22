@@ -1,7 +1,8 @@
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Logo } from "@/components/Logo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { services } from "@/data/services";
-import { site, socialLinks } from "@/data/site";
+import { site } from "@/data/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import Link from "next/link";
 
@@ -15,11 +16,11 @@ export function Footer() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:px-8 lg:py-20">
+      <div className="relative mx-auto grid max-w-6xl min-w-0 gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:px-8 lg:py-20">
         <div className="lg:col-span-1">
           <Logo inverted variant="stacked" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-dark-muted">
-            {site.description}
+            {site.tagline}
           </p>
           <p className="mt-4 inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium tracking-wide text-dark-muted">
             Agencia de software · Lima, Perú
@@ -121,22 +122,7 @@ export function Footer() {
             <li className="text-sm text-dark-muted">{site.location}</li>
           </ul>
 
-          {socialLinks.length > 0 ? (
-            <ul className="mt-5 flex flex-wrap gap-3">
-              {socialLinks.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-dark-muted transition-colors hover:text-white"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <SocialLinks tone="dark" className="mt-5" />
         </div>
       </div>
 

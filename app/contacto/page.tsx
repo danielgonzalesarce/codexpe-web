@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/contact/ContactForm";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -83,8 +84,7 @@ export default function ContactoPage({ searchParams }: ContactPageProps) {
             </div>
           </Reveal>
 
-          <Reveal delay={0.05}>
-            <aside className="space-y-5 lg:sticky lg:top-28">
+          <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
               <div className="overflow-hidden rounded-[24px] border border-border/90 bg-white shadow-[0_16px_40px_rgba(15,23,42,0.04)]">
                 <div className="border-b border-border bg-[linear-gradient(160deg,#f0fdf4_0%,#ffffff_100%)] px-6 py-5">
                   <p className="font-display text-sm font-semibold tracking-tight text-text">
@@ -172,24 +172,10 @@ export default function ContactoPage({ searchParams }: ContactPageProps) {
                   <h2 className="font-display text-base font-semibold tracking-tight text-text">
                     Redes
                   </h2>
-                  <ul className="mt-4 space-y-2">
-                    {socialLinks.map((item) => (
-                      <li key={item.label}>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-primary transition-colors hover:text-primary-hover"
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <SocialLinks layout="list" className="mt-4" />
                 </div>
               ) : null}
             </aside>
-          </Reveal>
         </div>
       </section>
     </>

@@ -40,12 +40,9 @@ export const site: Site = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   // TODO(Daniel): confirmar correo de contacto de la agencia
   email: "",
-  // TODO(Daniel): confirmar @ definitivo de Instagram
-  instagramUrl: "",
-  // TODO(Daniel): confirmar @ definitivo de TikTok
-  tiktokUrl: "",
-  // TODO(Daniel): confirmar página de Facebook
-  facebookUrl: "",
+  instagramUrl: "https://www.instagram.com/codexpee2026/",
+  tiktokUrl: "https://www.tiktok.com/@codexmoituu",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61596632768501",
   // TODO(Daniel): confirmar LinkedIn de la empresa
   linkedinCompanyUrl: "",
   // TODO(Daniel): confirmar año de fundación
@@ -56,9 +53,20 @@ export const site: Site = {
   responseTime: "",
 };
 
-export const socialLinks = [
-  { label: "Instagram", url: site.instagramUrl },
-  { label: "TikTok", url: site.tiktokUrl },
-  { label: "Facebook", url: site.facebookUrl },
-  { label: "LinkedIn", url: site.linkedinCompanyUrl },
+export type SocialNetworkId =
+  | "whatsapp"
+  | "instagram"
+  | "tiktok"
+  | "facebook"
+  | "linkedin";
+
+export const socialLinks: Array<{
+  id: SocialNetworkId;
+  label: string;
+  url: string;
+}> = [
+  { id: "instagram", label: "Instagram", url: site.instagramUrl },
+  { id: "tiktok", label: "TikTok", url: site.tiktokUrl },
+  { id: "facebook", label: "Facebook", url: site.facebookUrl },
+  { id: "linkedin", label: "LinkedIn", url: site.linkedinCompanyUrl },
 ].filter((item) => item.url.length > 0);

@@ -44,7 +44,7 @@ function baseClass(
   className: string,
 ): string {
   return [
-    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-200",
+    "inline-flex max-w-full min-w-0 items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-200",
     "disabled:pointer-events-none disabled:opacity-60",
     variantClass[variant],
     sizeClass[size],

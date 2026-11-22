@@ -3,7 +3,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/data/site";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
@@ -82,6 +82,12 @@ export const metadata: Metadata = {
       "es-PE": "/",
     },
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;

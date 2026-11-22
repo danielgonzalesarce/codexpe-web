@@ -1,6 +1,7 @@
 "use client";
 
 import { Logo } from "@/components/Logo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Button } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -129,9 +130,9 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4">
       <div
-        className={`pointer-events-auto mx-auto flex max-w-6xl min-w-0 items-center justify-between gap-2 rounded-full border px-2.5 py-2 transition-all duration-200 sm:gap-4 sm:px-5 sm:py-2.5 ${
+        className={`pointer-events-auto mx-auto flex max-w-6xl min-w-0 items-center justify-between gap-2 rounded-full border px-2.5 py-2 transition-all duration-200 sm:gap-3 sm:px-4 sm:py-2.5 lg:gap-4 lg:px-5 ${
           scrolled || open
             ? "border-border/80 bg-white/90 shadow-card backdrop-blur-xl"
             : "border-white/70 bg-white/80 shadow-soft backdrop-blur-xl"
@@ -140,7 +141,7 @@ export function Header() {
         <Logo />
 
         <nav
-          className="hidden items-center gap-0.5 xl:flex"
+          className="hidden min-w-0 items-center gap-0 lg:flex"
           aria-label="Principal"
         >
           {navItems.map((item) => {
@@ -150,7 +151,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm ${
                   isActive
                     ? "text-primary"
                     : "text-text-muted hover:bg-primary-soft/60 hover:text-text"
@@ -169,36 +170,38 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden shrink-0 xl:block">
-          <Button
-            href="/contacto"
-            size="sm"
-            className="rounded-full px-5"
-            onClick={() => trackEvent("click_cotizar", { location: "header" })}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <SocialLinks size="sm" className="shrink-0" />
+          <div className="hidden shrink-0 lg:block">
+            <Button
+              href="/contacto"
+              size="sm"
+              className="rounded-full px-5"
+              onClick={() => trackEvent("click_cotizar", { location: "header" })}
+            >
+              Cotizar proyecto
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border text-text lg:hidden"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setOpen((value) => !value)}
           >
-            Cotizar proyecto
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border text-text xl:hidden"
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
       {open ? (
         <div
           id={menuId}
           ref={panelRef}
-          className="pointer-events-auto mx-auto mt-2 max-w-6xl overflow-hidden rounded-[24px] border border-border/80 bg-white/95 shadow-card backdrop-blur-xl xl:hidden"
+          className="pointer-events-auto mx-auto mt-2 max-w-6xl overflow-hidden rounded-[24px] border border-border/80 bg-white/95 shadow-card backdrop-blur-xl lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Menú de navegación"
@@ -231,6 +234,10 @@ export function Header() {
                 </Link>
               );
             })}
+            <div className="mt-3 flex items-center justify-between gap-3 px-1">
+              <p className="text-sm font-medium text-text-muted">Redes</p>
+              <SocialLinks size="sm" />
+            </div>
             <Button
               href="/contacto"
               className="mt-2 w-full rounded-full"

@@ -1,6 +1,5 @@
 "use client";
 
-import { TechBadgeList } from "@/components/icons/TechBadge";
 import { ProjectSiteThumbnail } from "@/components/projects/ProjectSiteThumbnail";
 import type { Project } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
@@ -12,19 +11,11 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const host = project.liveUrl
-    ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
-    : null;
-
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-border bg-white shadow-[0_16px_40px_rgba(15,23,42,0.05)] transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_28px_56px_rgba(10,102,255,0.12)]">
-      <div
-        className="h-1 w-full bg-gradient-to-r from-primary to-[#3b82f6]"
-        aria-hidden="true"
-      />
+    <article className="group h-full">
       <Link
         href={`/proyectos/${project.slug}`}
-        className="block"
+        className="flex h-full flex-col no-underline"
         onClick={() =>
           trackEvent("click_proyecto", {
             project: project.slug,
@@ -32,70 +23,30 @@ export function ProjectCard({ project }: ProjectCardProps) {
           })
         }
       >
-        <div className="overflow-hidden border-b border-border bg-gradient-to-br from-[#e8f1ff] via-[#f8fafc] to-white">
-          <div className="flex items-center gap-1.5 px-3 py-2">
-            <span className="h-2 w-2 rounded-full bg-[#FF5F57]" aria-hidden="true" />
-            <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" aria-hidden="true" />
-            <span className="h-2 w-2 rounded-full bg-[#28C840]" aria-hidden="true" />
-            {host ? (
-              <span className="ml-1 truncate font-mono text-[9px] text-text-muted">
-                {host}
-              </span>
-            ) : null}
+        <div className="relative overflow-hidden rounded-[22px] bg-[#eef2f7]">
+          <div className="aspect-[16/10] overflow-hidden">
+            <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
+              <ProjectSiteThumbnail project={project} />
+            </div>
           </div>
-          <div className="aspect-[16/10]">
-            <ProjectSiteThumbnail project={project} />
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wide text-text backdrop-blur-sm">
+            {project.category}
+          </span>
+        </div>
+        <div className="flex flex-1 items-start justify-between gap-3 pt-4">
+          <div className="min-w-0">
+            <h3 className="font-display text-lg font-semibold tracking-tight text-text group-hover:text-primary">
+              {project.name}
+            </h3>
+            <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-text-muted">
+              {project.summary}
+            </p>
           </div>
+          <span className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-text transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white">
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </span>
         </div>
       </Link>
-      <div className="flex flex-1 flex-col p-5">
-        <span className="inline-flex w-fit items-center rounded-full bg-primary-soft px-2.5 py-1 font-mono text-[11px] font-medium text-primary">
-          {project.category}
-        </span>
-        <h3 className="mt-3 font-display text-lg font-semibold text-text">
-          <Link
-            href={`/proyectos/${project.slug}`}
-            className="transition-colors hover:text-primary"
-            onClick={() =>
-              trackEvent("click_proyecto", {
-                project: project.slug,
-                location: "card_title",
-              })
-            }
-          >
-            {project.name}
-          </Link>
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-text-muted">
-          {project.summary}
-        </p>
-        <TechBadgeList
-          items={project.tech.slice(0, 4)}
-          size="sm"
-          className="mt-4"
-        />
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <Link
-            href={`/proyectos/${project.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
-            onClick={() =>
-              trackEvent("click_proyecto", {
-                project: project.slug,
-                location: "card_link",
-              })
-            }
-          >
-            Ver caso
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-          {project.liveUrl ? (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-wide text-success">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-              En línea
-            </span>
-          ) : null}
-        </div>
-      </div>
     </article>
   );
 }

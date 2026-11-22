@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getFeaturedProjects, projects } from "@/data/projects";
-import { ArrowRight, Layers, Monitor, Server, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const ProjectCarousel = dynamic(
@@ -13,19 +13,12 @@ const ProjectCarousel = dynamic(
   {
     loading: () => (
       <div
-        className="min-h-[420px] animate-pulse rounded-[28px] border border-border bg-bg-alt"
+        className="min-h-[280px] animate-pulse rounded-[22px] border border-border bg-bg-alt sm:min-h-[360px] lg:min-h-[420px] lg:rounded-[28px]"
         aria-hidden="true"
       />
     ),
   },
 );
-
-const craftSignals = [
-  { icon: Sparkles, label: "Diseño" },
-  { icon: Monitor, label: "Web y apps" },
-  { icon: Server, label: "Sistemas" },
-  { icon: Layers, label: "Publicación" },
-] as const;
 
 export function FeaturedProjects() {
   const featured = getFeaturedProjects();
@@ -36,11 +29,11 @@ export function FeaturedProjects() {
       className="relative overflow-hidden bg-white section-y"
       id="proyectos"
     >
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_auto] lg:items-end lg:gap-12">
-          <Reveal>
+      <div className="relative mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6 lg:px-8">
+        <div className="flex w-full min-w-0 flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal className="min-w-0">
             <SectionTitle
-              index="02"
+              index="03"
               eyebrow="Portafolio"
               title={
                 <>
@@ -48,31 +41,15 @@ export function FeaturedProjects() {
                   <span className="text-accent">trabajamos</span>
                 </>
               }
-              description="Páginas web, software a medida y apps reales. Cada caso tiene stack definido y puedes revisarlo en detalle o verlo en vivo."
+              description="Elige un caso, mira el producto y entra al detalle o al sitio en vivo."
             />
-
-            <ul className="mt-7 flex flex-wrap gap-2.5">
-              {craftSignals.map((item) => (
-                <li
-                  key={item.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary-soft/70 px-3.5 py-1.5 text-xs font-medium text-primary md:text-[13px]"
-                >
-                  <item.icon
-                    className="h-3.5 w-3.5"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  {item.label}
-                </li>
-              ))}
-            </ul>
           </Reveal>
 
-          <Reveal delay={0.05} className="lg:justify-self-end lg:pb-1">
+          <Reveal delay={0.05} className="shrink-0">
             <Button
               href="/proyectos"
               variant="secondary"
-              className="rounded-full border-border/90 bg-white px-5 shadow-xs"
+              className="w-full rounded-full border-border/90 bg-white px-5 sm:w-auto"
             >
               Ver portafolio completo
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -80,7 +57,7 @@ export function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.08} className="mt-12 md:mt-16">
+        <Reveal delay={0.08} className="mt-10 w-full min-w-0 md:mt-12">
           <ProjectCarousel projects={showcase} location="home_carousel" />
         </Reveal>
       </div>

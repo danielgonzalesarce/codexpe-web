@@ -25,41 +25,40 @@ export function SectionTitle({
   const titleClass = inverted ? "text-white" : "text-text";
   const descClass = inverted ? "text-dark-muted" : "text-text-muted";
   const eyeClass = inverted ? "text-sky-200" : "text-primary";
-  const ruleClass = inverted ? "bg-white/25" : "bg-primary/35";
-  const indexClass = inverted
-    ? "bg-white text-dark"
-    : "bg-primary text-white shadow-[0_8px_20px_rgba(10,102,255,0.28)]";
+  const ruleClass = inverted ? "bg-white/20" : "bg-primary/25";
 
   return (
-    <div className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-left"} ${className}`}>
+    <div
+      className={`w-full min-w-0 ${centered ? "mx-auto max-w-2xl text-center" : "max-w-3xl text-left"} ${className}`}
+    >
       <div
         className={`mb-4 flex items-center gap-3 ${centered ? "justify-center" : ""}`}
       >
         {index ? (
           <span
-            className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 font-mono text-[11px] font-semibold tracking-wide ${indexClass}`}
+            className={`font-mono text-[11px] font-semibold tracking-[0.16em] ${eyeClass}`}
           >
             {index}
           </span>
         ) : null}
         <p
-          className={`font-mono text-[11px] font-medium uppercase tracking-[0.18em] md:text-xs ${eyeClass}`}
+          className={`font-mono text-[11px] font-medium uppercase tracking-[0.2em] md:text-xs ${eyeClass}`}
         >
           {eyebrow}
         </p>
         <span
-          className={`h-px w-8 sm:w-12 ${ruleClass} ${centered ? "" : "hidden sm:block"}`}
+          className={`h-px min-w-8 flex-1 max-w-16 ${ruleClass} ${centered ? "max-w-10" : ""}`}
           aria-hidden="true"
         />
       </div>
       <Tag
-        className={`text-balance font-display text-[clamp(1.7rem,5.4vw,2.85rem)] font-bold tracking-tight lg:leading-[1.12] ${titleClass}`}
+        className={`text-pretty font-display text-[clamp(1.5rem,6.2vw,2.55rem)] font-bold tracking-[-0.03em] lg:leading-[1.12] ${titleClass}`}
       >
         {title}
       </Tag>
       {description ? (
         <p
-          className={`mt-4 max-w-2xl text-pretty text-base leading-relaxed md:text-lg ${descClass} ${centered ? "mx-auto" : ""}`}
+          className={`mt-3 max-w-xl text-pretty text-base leading-relaxed ${descClass} ${centered ? "mx-auto" : ""}`}
         >
           {description}
         </p>

@@ -214,7 +214,146 @@ h4 {
 }
 
 .section-y {
-  padding-block: 4rem;
+  padding-block: 3.25rem;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  will-change: transform;
+  animation: ambient-drift 22s var(--ease-out) infinite;
+}
+
+.ambient-orb-a {
+  top: -9rem;
+  right: -7rem;
+  width: 28rem;
+  height: 28rem;
+  background: rgba(10, 102, 255, 0.13);
+}
+
+.ambient-orb-b {
+  bottom: -10rem;
+  left: -8rem;
+  width: 22rem;
+  height: 22rem;
+  background: rgba(59, 130, 246, 0.09);
+  animation-delay: -9s;
+}
+
+.ambient-orb-mist {
+  background: rgba(10, 102, 255, 0.07);
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: radial-gradient(
+    circle,
+    rgba(10, 102, 255, 0.09) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 5%, 0) scale(1.08);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.field-input {
+  min-height: 2.85rem;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #e6e8ee;
+  background: #ffffff;
+  padding: 0 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--text);
+  outline: none;
+  transition:
+    border-color var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+.field-input::placeholder {
+  color: #9aa3b2;
+}
+
+.field-input:hover {
+  border-color: #cfd5de;
+}
+
+.field-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(10, 102, 255, 0.1);
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(224, 49, 49, 0.1);
+}
+
+select.field-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.4rem;
+}
+
+textarea.field-input {
+  min-height: 9rem;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  resize: vertical;
+}
+
+.field-check {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--primary);
+}
+
+.block-live {
+  transition:
+    border-color var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .block-live:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+    box-shadow: 0 18px 44px rgba(10, 102, 255, 0.1);
+  }
 }
 
 @media (min-width: 768px) {
@@ -246,6 +385,15 @@ h4 {
 
 @media (prefers-reduced-motion: reduce) {
   .tech-tilt:hover {
+    transform: none;
+  }
+
+  .ambient-orb,
+  .marquee-track {
+    animation: none;
+  }
+
+  .block-live:hover {
     transform: none;
   }
 }
