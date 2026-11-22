@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodexPe
 
-## Getting Started
+Sitio web corporativo de [CodexPe](https://github.com/danielgonzalesarce/codexpe-web), agencia de software en Lima, Perú. Next.js (App Router), TypeScript y Tailwind CSS. Listo para desplegar en Vercel.
 
-First, run the development server:
+## Comandos
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editar contenido
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Todo el contenido editable vive en `data/`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Archivo | Qué controla |
+| --- | --- |
+| `data/site.ts` | Nombre, WhatsApp, fundador, redes, calendario, correo |
+| `data/services.ts` | Servicios y páginas `/servicios/[slug]` |
+| `data/projects.ts` | Proyectos y casos `/proyectos/[slug]` |
+| `data/plans.ts` | Planes y precios (`priceFrom: null` → “Cotiza tu proyecto”) |
+| `data/process.ts` | Pasos del proceso |
+| `data/faq.ts` | FAQ y testimonios (si el array de testimonios está vacío, la sección no se muestra) |
 
-## Learn More
+### Completar `data/site.ts`
 
-To learn more about Next.js, take a look at the following resources:
+Busca los comentarios `TODO(Daniel)` y rellena: `email`, redes, `calendarUrl`, `foundedYear`, `responseTime`. El nombre de la marca está centralizado en `site.name`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Agregar capturas de proyectos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Guarda la imagen en `public/images/proyectos/mi-proyecto.webp`
+2. En `data/projects.ts`, pon `image: "/images/proyectos/mi-proyecto.webp"`
+3. Si aún no hay imagen, el sitio usa `ImagePlaceholder` automáticamente
 
-## Deploy on Vercel
+Foto del equipo: `public/images/equipo/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open Graph: agrega `public/og-image.png` (1200×630).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Formulario y leads
+
+La única Server Action está en `app/contacto/actions.ts`.
+
+1. Crea un proyecto en Supabase
+2. Ejecuta `supabase/schema.sql` en el SQL Editor
+3. Copia las variables de `.env.example` a `.env.local`
+
+Si faltan variables de Supabase o Resend, el formulario **no se rompe**: muestra éxito parcial y ofrece enviar por WhatsApp.
+
+> Antes de producción: agrega rate limiting al formulario (por IP o similar).
+
+## Variables de entorno
+
+Ver `.env.example`:
+
+- `NEXT_PUBLIC_SITE_URL` — URL canónica (metadata, sitemap, JSON-LD)
+- `NEXT_PUBLIC_GA_ID` — GA4 (opcional)
+- `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` — solo servidor
+- `RESEND_API_KEY` / `LEADS_TO_EMAIL` / `LEADS_FROM_EMAIL` — aviso por correo (opcional)
+
+## Desplegar en Vercel
+
+1. Sube el repo a GitHub
+2. Importa el proyecto en [Vercel](https://vercel.com)
+3. Configura las variables de entorno
+4. Define `NEXT_PUBLIC_SITE_URL` con tu dominio (ej. `https://codexpe.pe`)
+5. Conecta el dominio propio en Project → Settings → Domains
+
+## Estructura clave
+
+- `app/` — rutas y layout
+- `components/` — UI, home, servicios, proyectos, contacto
+- `lib/` — WhatsApp, validación Zod, schema.org, analytics
+- `supabase/schema.sql` — tabla `leads` con RLS sin políticas públicas
