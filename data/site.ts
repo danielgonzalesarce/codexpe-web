@@ -60,13 +60,19 @@ export type SocialNetworkId =
   | "facebook"
   | "linkedin";
 
-export const socialLinks: Array<{
+type SocialLink = {
   id: SocialNetworkId;
   label: string;
   url: string;
-}> = [
+};
+
+const allSocialLinks: SocialLink[] = [
   { id: "instagram", label: "Instagram", url: site.instagramUrl },
   { id: "tiktok", label: "TikTok", url: site.tiktokUrl },
   { id: "facebook", label: "Facebook", url: site.facebookUrl },
   { id: "linkedin", label: "LinkedIn", url: site.linkedinCompanyUrl },
-].filter((item) => item.url.length > 0);
+];
+
+export const socialLinks = allSocialLinks.filter(
+  (item) => item.url.length > 0,
+);

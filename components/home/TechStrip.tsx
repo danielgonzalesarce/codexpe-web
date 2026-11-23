@@ -1,10 +1,20 @@
 "use client";
 
-import { techCatalog } from "@/components/icons/TechIcons3D";
+import {
+  techCatalog,
+  type TechIconComponent,
+} from "@/components/icons/TechIcons3D";
 import { Reveal } from "@/components/ui/Reveal";
 import { useReducedMotion } from "framer-motion";
 
-const tools = techCatalog.flatMap((group) => group.items);
+type Tool = { name: string; Icon: TechIconComponent };
+
+const tools: Tool[] = techCatalog.flatMap((group) =>
+  group.items.map((item) => ({
+    name: item.name,
+    Icon: item.Icon,
+  })),
+);
 
 export function TechStrip() {
   const reduceMotion = useReducedMotion();
