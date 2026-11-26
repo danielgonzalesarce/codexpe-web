@@ -32,9 +32,9 @@ export default function HomePage() {
       />
       <Hero />
       <TechStrip />
+      <Clients />
       <ServicesGrid />
       <FeaturedProjects />
-      <Clients />
       <WhyUs />
       <Process />
       <Plans />
