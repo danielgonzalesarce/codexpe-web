@@ -1,3 +1,4 @@
+import { Clients } from "@/components/home/Clients";
 import { Faq } from "@/components/home/Faq";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <TechStrip />
       <ServicesGrid />
       <FeaturedProjects />
+      <Clients />
       <WhyUs />
       <Process />
       <Plans />

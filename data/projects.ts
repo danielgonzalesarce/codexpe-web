@@ -89,15 +89,15 @@ export const projects: Project[] = [
     name: "Aceros Marín",
     category: "Páginas web",
     summary:
-      "Web industrial de estructuras metálicas, coberturas y carpintería metálica en Lima.",
+      "Web de taller en Ate: corte, doblez, rolado, bombeado y pestañado, con cotización por WhatsApp.",
     challenge:
-      "Aceros Marín necesitaba mostrar su línea metalmecánica y cómo solicitar proyectos o material.",
+      "Aceros Marín E.I.R.L. necesitaba mostrar capacidad de taller (guillotina y plegadora de 6 m, rolado y tapas) y un canal claro de cotización.",
     solution:
-      "Creamos un sitio corporativo con divisiones de servicio, trabajos y contacto por WhatsApp.",
+      "Publicamos el sitio en dominio propio con servicios, galería, ubicación en el Parque Industrial El Asesor y pedidos por WhatsApp.",
     result: "",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     image: "",
-    liveUrl: "https://aceros-marin.vercel.app/",
+    liveUrl: "https://www.acerosmarin-atte.com/",
     featured: true,
   },
   {
